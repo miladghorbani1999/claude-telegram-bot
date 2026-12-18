@@ -9,6 +9,14 @@ Run and resume Claude Code sessions on your Mac from a private Telegram chat. Th
 - Select a model, effort level where supported, and permission mode. View usage, queue work, or stop active jobs.
 - Run shell commands and optionally start local development services and Cloudflare Quick Tunnels from configured profiles.
 
+## Screenshot
+
+<p align="center">
+  <img src="docs/screenshots/menu.png" alt="Main menu of the bot in Telegram" width="360">
+</p>
+
+The main menu: recent sessions, projects, starting and stopping a project, port status, model and effort, permissions, queue, usage, and restart.
+
 ## Requirements
 
 - macOS and Python 3.10 or newer.
