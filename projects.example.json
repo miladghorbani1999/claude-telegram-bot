@@ -1,0 +1,66 @@
+{
+  "example-app": {
+    "name": "Example app",
+    "parts": [
+      {
+        "id": "backend",
+        "role": "backend",
+        "dir": "example-app/backend",
+        "mode": "docker",
+        "up": "docker compose up -d --no-recreate",
+        "down": "docker container rm -f",
+        "health": {
+          "host_candidates": [
+            "127.0.0.1",
+            "::1"
+          ],
+          "port": 8080
+        },
+        "expose": {
+          "http": {
+            "port": 8080,
+            "host_header": null,
+            "tunnel": true
+          },
+          "ws": {
+            "port": 6001,
+            "host_header": null,
+            "tunnel": true
+          }
+        }
+      },
+      {
+        "id": "front",
+        "role": "front",
+        "dir": "example-app/frontend",
+        "mode": "cmd",
+        "up": "npm run dev",
+        "down": null,
+        "health": {
+          "host_candidates": [
+            "127.0.0.1",
+            "::1"
+          ],
+          "port": 5173
+        },
+        "expose": {
+          "http": {
+            "port": 5173,
+            "host": "::1",
+            "host_header": "localhost:5173",
+            "tunnel": true
+          }
+        },
+        "env_from_tunnels": {
+          "VITE_API_URL": "{backend.http.url}/api",
+          "VITE_WS_HOST": "{backend.ws.host}",
+          "VITE_WS_PORT": "443",
+          "VITE_WS_SCHEME": "https"
+        },
+        "start_after": [
+          "backend"
+        ]
+      }
+    ]
+  }
+}
